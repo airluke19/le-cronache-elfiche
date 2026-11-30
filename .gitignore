@@ -1,2 +1,13 @@
 public.v*/
 *.log
+# segreti: mai nel repository (e pubblico)
+.env
+.env.*
+.dev.vars*
+.wrangler/
+*.pem
+*.key
+*.p12
+credentials*.json
+*secret*
+hosts.yml
