@@ -1,0 +1,62 @@
+/* cinema: il paesaggio è la scena, la scrittura ci vive sopra. Niente cornici. */
+:root { --notte: #07090b; --avorio: #fbf4e6; --luce: #f0c98a; --velato: #fbf4e6a6; }
+* { box-sizing: border-box; }
+html { background: var(--notte); color-scheme: dark; }
+body { margin: 0; overflow-x: hidden; font: 400 .95rem/1.5 "Manrope", system-ui, sans-serif; color: var(--avorio); }
+
+#mondo { position: fixed; inset: 0; z-index: -2; overflow: hidden; }
+#mondo div { position: absolute; inset: 0; background: center / cover; opacity: 0; transition: opacity 1.8s ease; animation: respiro 50s ease-in-out infinite alternate; }
+#mondo div.viva { opacity: 1; }
+@keyframes respiro { from { transform: scale(1.01); } to { transform: scale(1.12) translate(-1.5%, -1%); } }
+#mondo i { display: none; }
+/* velo sfumato: buio dove si legge, il quadro resta vivo a destra */
+#mondo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #05070af2, #05070ac7 38%, #05070a33 70%, #05070a1a), linear-gradient(#05070a99, #05070a00 22%, #05070a00 55%, #05070af2); }
+#magia { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+main { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; padding: clamp(20px, 3.5vw, 48px) clamp(20px, 5vw, 80px) clamp(20px, 3vw, 40px); }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; }
+h1 { margin: 0; font: 300 clamp(1.7rem, 3vw, 2.5rem)/1.1 "Cormorant Garamond", Georgia, serif; }
+header p { margin: 0; color: var(--velato); }
+
+#portale { flex: 1; display: flex; flex-direction: column; justify-content: center; width: min(760px, 100%); padding: 20px 0 12px; scroll-margin: 12px; }
+#domanda { margin: 0 0 8px; font: italic 400 clamp(1.3rem, 2.2vw, 1.7rem)/1.3 "Cormorant Garamond", Georgia, serif; color: var(--luce); overflow-wrap: anywhere; }
+#foglio { position: relative; min-height: 240px; cursor: pointer; }
+#foglio canvas { position: absolute; top: 0; left: 0; }
+#inchiostro { filter: drop-shadow(0 1px 8px #000c); }
+#bagnato { filter: drop-shadow(0 0 5px #ffb652) drop-shadow(0 0 14px #ff9a1f88); }
+
+#comandi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); grid-template-areas: "nomi nomi" "temi ask"; gap: 0 32px; align-items: center; }
+button, input { font: inherit; color: inherit; background: none; border: 0; }
+button { cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+/* i nomi sono la navigazione: grandi, tipografici, una linea di luce su quello scelto */
+#nomi { grid-area: nomi; display: flex; gap: clamp(20px, 3vw, 44px); overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid #fbf4e62e; }
+#nomi button { flex: none; padding: 10px 0 14px; font: 500 clamp(1.35rem, 2.1vw, 1.8rem)/1.2 "Cormorant Garamond", Georgia, serif; color: var(--velato); border-bottom: 2px solid transparent; }
+#nomi button:hover { color: var(--avorio); }
+#nomi button[aria-pressed="true"] { color: var(--avorio); border-color: var(--luce); }
+#temi { grid-area: temi; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 18px; }
+#temi button { padding: 8px 18px; border: 1px solid #fbf4e633; border-radius: 99px; font-weight: 500; }
+#temi button:hover { border-color: var(--avorio); }
+#temi button[aria-pressed="true"] { background: var(--avorio); border-color: var(--avorio); color: #12100c; }
+#ask { grid-area: ask; display: flex; margin-top: 18px; padding: 4px; border: 1px solid #fbf4e633; border-radius: 99px; background: #05070a8c; backdrop-filter: blur(14px); }
+#ask:focus-within { border-color: var(--luce); }
+#ask input { flex: 1; min-width: 0; padding: 8px 18px; outline: 0; }
+#ask input::placeholder { color: var(--velato); }
+#ask button { padding: 9px 22px; border-radius: 99px; background: var(--luce); color: #1a1206; font-weight: 600; }
+#ask button:hover { background: var(--avorio); }
+:focus-visible { outline: 2px solid var(--luce); outline-offset: 2px; }
+#nomi button:focus-visible { outline-offset: -2px; }
+#quadro { position: absolute; right: clamp(20px, 5vw, 80px); top: clamp(26px, 3.8vw, 54px); margin: 0; font-size: .75rem; color: var(--velato); text-shadow: 0 1px 6px #000; pointer-events: none; }
+
+#scrittoio { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+#penna { position: absolute; left: 0; top: 0; width: clamp(150px, 18vw, 210px); aspect-ratio: 1; overflow: visible; pointer-events: none; opacity: 0; transition: opacity .5s; z-index: 2; filter: drop-shadow(var(--ombra, 6px) var(--ombra, 6px) 5px #0008); will-change: transform; }
+#penna.visibile { opacity: 1; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* schermi stretti */
+@media (max-width: 860px) {
+  #mondo::after { background: linear-gradient(#05070acc, #05070a99 45%, #05070af5); }
+  #portale { padding: 28px 0 20px; justify-content: flex-start; }
+  #comandi { grid-template-columns: minmax(0, 1fr); grid-template-areas: "nomi" "temi" "ask"; }
+  #quadro { position: static; padding: 0 20px 14px; margin-top: -8px; }
+}
+@media (prefers-reduced-motion: reduce) { #mondo div { animation: none; } }
