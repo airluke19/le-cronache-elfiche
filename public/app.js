@@ -125,9 +125,8 @@ if (typeof document !== "undefined") {
   let pagina, testo, frame, completa = () => {};
 
   function posa(punto, alzata) {
-    const r = foglio.getBoundingClientRect(), scala = penna.clientWidth / 320;
-    penna.style.setProperty("--ombra", `${4 + alzata * 16}px`);
-    penna.style.transform = `translate(${r.left + punto[0] - 10 * scala + alzata * 3}px, ${r.top + punto[1] - 300 * scala - alzata * 9}px)`;
+    const r = foglio.getBoundingClientRect(); // la luce si attenua mentre passa da un tratto all'altro
+    penna.style.transform = `translate(${r.left + punto[0]}px, ${r.top + punto[1] - alzata * 6}px) scale(${1 - alzata * .55})`;
   }
 
   function scrivi(nuovo, subito) {
@@ -159,7 +158,7 @@ if (typeof document !== "undefined") {
 
     frame = requestAnimationFrame(function passo(ora) {
       inizio ??= ora;
-      const t = (ora - inizio) / 1000 - .35; // il tempo di intingere e appoggiare la punta
+      const t = (ora - inizio) / 1000 - .35; // il tempo perché la luce si accenda
       let punta = segmenti[0]?.a, alzata = t < 0 ? -t / .35 : 0;
       for (; i < segmenti.length && segmenti[i].t0 <= t; i++) {
         const s = segmenti[i], u = Math.min(1, (t - s.t0) / (s.t1 - s.t0));

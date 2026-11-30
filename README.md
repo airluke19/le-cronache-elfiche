@@ -1,6 +1,6 @@
 # Le Cronache Elfiche
 
-Fai una domanda sulla Compagnia dell'Anello o su Tom Bombadil: una penna stilografica scrive la risposta sopra un paesaggio dipinto.
+Fai una domanda sulla Compagnia dell'Anello o su Tom Bombadil: una luce elfica scrive la risposta sopra un paesaggio dipinto.
 
 **Sito:** https://airluke19.github.io/le-cronache-elfiche/
 

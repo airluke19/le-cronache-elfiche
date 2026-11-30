@@ -29,7 +29,7 @@ function mostraQuadro(nome) {
   };
 }
 
-// lucciole che salgono lente e scintille dalla punta del pennino
+// lucciole che salgono lente e scintille dalla luce che scrive
 const scintille = (() => {
   const tela = document.getElementById("magia"), ctx = tela.getContext("2d");
   const calmo = matchMedia("(prefers-reduced-motion: reduce)");
@@ -70,8 +70,8 @@ const scintille = (() => {
   });
 
   return (x, y) => {
-    if (calmo.matches || Math.random() > .18) return;
-    faville.push({ x, y, vx: (Math.random() - .5) * 70, vy: -10 - Math.random() * 45, r: 1.5 + Math.random() * 3.5, vita: .5 + Math.random() });
+    if (calmo.matches || Math.random() > .4) return;
+    faville.push({ x, y, vx: (Math.random() - .5) * 90, vy: -8 - Math.random() * 50, r: 1.5 + Math.random() * 3.5, vita: .5 + Math.random() });
   };
 })();
 
